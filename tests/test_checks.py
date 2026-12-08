@@ -10,6 +10,14 @@ from rtlcheck.checks.marks import check_marks
 from rtlcheck.checks.numerals import check_numerals, number_only
 from rtlcheck.checks.twin import check_twin
 from rtlcheck.checks.words import check_words
+from rtlcheck.pagetext import visible_text
+
+# The markup shape seen on a live Arabic weather page; the numbers here are made up.
+WEATHER_HTML = (
+    '<html><body><div>العليا</div><span dir="ltr">'
+    '<span class="wob_t" style="display:inline">27</span>'
+    '<span class="wob_t" style="display:none">81</span>°</span></body></html>'
+)
 
 
 def _by_path(found: list[Candidate]) -> dict[str, Candidate]:
@@ -119,6 +127,28 @@ def test_digits_reads_numeric_strings_under_price_keys() -> None:
 
 def test_digits_counts_a_magnitude_word_at_full_value() -> None:
     assert check_digits("t", "ar", {"views": 1200}, "١٫٢ ألف مشاهدة") == []
+
+
+def test_digits_skips_counting_keys_and_chart_data() -> None:
+    data = {
+        "angle": 45,
+        "unix_time": 1765180800,
+        "position_on_page": 3,
+        "reference_indexes": [7, 9],
+        "search_information": {"total_results": 1234567, "time_taken_displayed": 0.42},
+        "answer_box": {"chart": {"points": [{"price": 99.5, "time": 930}]}},
+    }
+    assert check_digits("t", "ar", data, "لا أرقام هنا") == []
+
+
+def test_digits_reports_two_page_numbers_joined_in_one_string() -> None:
+    page = visible_text(WEATHER_HTML)
+    data = {"high": "2781°", "low": "27°", "now": "81", "label": "2781 مرة"}
+    found = check_digits("t", "ar", data, page)
+    assert [(c.kind, c.path, c.value) for c in found] == [("joined", "high", "2781°")]
+    assert "'27' and '81' side by side" in found[0].evidence
+    assert [c.kind for c in check_digits("t", "ar", {"high": 2781}, page)] == ["joined"]
+    assert check_digits("t", "ar", {"high": "2781°"}, page + "2781\n") == []
 
 
 # --- words ----------------------------------------------------------------------------------

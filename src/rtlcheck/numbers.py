@@ -41,6 +41,8 @@ class PageNumber:
     base: frozenset[Decimal]  # the readings of the digits alone
     scale: int  # 1, or the magnitude word's factor
     lead: Decimal | None  # the first group of a grouped number: "1,234" -> 1
+    start: int = 0  # where the digits start and end in the text that was read
+    end: int = 0
 
     @property
     def scaled(self) -> frozenset[Decimal]:
@@ -87,6 +89,8 @@ def page_numbers(text: str) -> list[PageNumber]:
                 base=_readings(m.group()),
                 scale=MAGNITUDES[word.group(1)] if word else 1,
                 lead=Decimal(groups[0]) if _grouped(groups) else None,
+                start=m.start(),
+                end=m.end(),
             )
         )
     return found
