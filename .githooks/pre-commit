@@ -1,0 +1,37 @@
+#!/bin/sh
+# Refuses secrets: env files other than .env.example, and added lines that look like keys.
+
+key_patterns='-----BEGIN [A-Z ]*PRIVATE KEY-----
+AKIA[0-9A-Z]{16}
+eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}
+sk-[A-Za-z0-9_-]{32,}
+gh[pousr]_[A-Za-z0-9]{36}
+github_pat_[A-Za-z0-9_]{40,}
+AIza[0-9A-Za-z_-]{35}
+xox[abprs]-[A-Za-z0-9-]{10,}
+(SERPAPI_API_KEY|OPENAI_API_KEY|ANTHROPIC_API_KEY|GEMINI_API_KEY|GOOGLE_API_KEY|GITHUB_TOKEN)[[:space:]]*=[[:space:]]*[A-Za-z0-9_-]{16,}
+api_key=[A-Za-z0-9_-]{16,}'
+
+problems=$(
+  git -c core.quotepath=false diff --cached --name-only --diff-filter=ACMR | while IFS= read -r file; do
+    case "${file##*/}" in
+      .env.example) ;;
+      .env | .env.*)
+        echo "  $file: env files hold secrets; only .env.example is committed"
+        continue
+        ;;
+    esac
+    added=$(git diff --cached --no-color -U0 -- "$file" | grep '^+' | grep -v '^+++ ')
+    [ -n "$added" ] || continue
+    printf '%s\n' "$key_patterns" | while IFS= read -r pattern; do
+      if printf '%s\n' "$added" | grep -Eq -e "$pattern"; then
+        echo "  $file: an added line looks like a secret ($pattern)"
+      fi
+    done
+  done
+)
+
+[ -z "$problems" ] && exit 0
+echo "pre-commit: refusing the commit" >&2
+printf '%s\n' "$problems" >&2
+exit 1

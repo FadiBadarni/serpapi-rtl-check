@@ -1,0 +1,34 @@
+#!/bin/sh
+# Subject: type(scope): imperative summary — scope optional, at most 72 characters, no trailing period.
+# This repo's commits carry no tool attribution lines.
+
+subject=$(grep -v '^#' "$1" | grep -v '^[[:space:]]*$' | head -n 1)
+
+case "$subject" in
+  Merge\ *) exit 0 ;;
+esac
+
+fail() {
+  echo "commit-msg: $1" >&2
+  echo "  subject: $subject" >&2
+  echo "  format:  type(scope): imperative summary" >&2
+  echo "  types:   feat fix refactor perf test docs chore build ci data" >&2
+  exit 1
+}
+
+types='feat|fix|refactor|perf|test|docs|chore|build|ci|data'
+printf '%s\n' "$subject" | grep -Eq "^($types)(\([a-z0-9][a-z0-9._/-]*\))?: [^[:space:]]" \
+  || fail "the subject does not start with a known type and ': '"
+
+length=$(printf '%s' "$subject" | LC_ALL=C.UTF-8 wc -m | tr -d ' ')
+[ "$length" -le 72 ] || fail "the subject is $length characters; at most 72"
+
+case "$subject" in
+  *.) fail "the subject ends with a period" ;;
+esac
+
+if grep -v '^#' "$1" | grep -Eiq '^(co-authored-by:|.*generated with \[?claude|.*claude\.ai/code/session)'; then
+  fail "attribution lines are not used in this repo"
+fi
+
+exit 0
