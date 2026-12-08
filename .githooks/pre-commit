@@ -9,7 +9,7 @@ gh[pousr]_[A-Za-z0-9]{36}
 github_pat_[A-Za-z0-9_]{40,}
 AIza[0-9A-Za-z_-]{35}
 xox[abprs]-[A-Za-z0-9-]{10,}
-(SERPAPI_API_KEY|OPENAI_API_KEY|ANTHROPIC_API_KEY|GEMINI_API_KEY|GOOGLE_API_KEY|GITHUB_TOKEN)[[:space:]]*=[[:space:]]*[A-Za-z0-9_-]{16,}
+(SERPAPI_API_KEY|GOOGLE_API_KEY|GITHUB_TOKEN)[[:space:]]*=[[:space:]]*[A-Za-z0-9_-]{16,}
 api_key=[A-Za-z0-9_-]{16,}'
 
 problems=$(

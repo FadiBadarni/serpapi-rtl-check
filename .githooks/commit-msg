@@ -27,7 +27,7 @@ case "$subject" in
   *.) fail "the subject ends with a period" ;;
 esac
 
-if grep -v '^#' "$1" | grep -Eiq '^(co-authored-by:|.*generated with \[?claude|.*claude\.ai/code/session)'; then
+if grep -v '^#' "$1" | grep -Eiq '^(co-authored-by:|.*generated with |.*/code/session_)'; then
   fail "attribution lines are not used in this repo"
 fi
 
