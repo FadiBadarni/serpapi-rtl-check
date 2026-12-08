@@ -44,7 +44,10 @@ def test_a_single_language_target_takes_one_search(tmp_path: Path) -> None:
     (single,) = load_targets(tmp_path)
     assert (single.is_twin, single.search_order) == (False, ("he",))
     assert single.search_params("he") == {"q": "q", "device": "mobile", "lr": "iw"}
-    for langs in ('{ en = "en" }', '{ ar = "ar", he = "iw" }', "{}"):
+    for langs, order in (('{ fa = "fa" }', ("fa",)), ('{ en = "en", ur = "ur" }', ("ur", "en"))):
+        _targets(tmp_path, f'[[target]]\nid = "x"\nengine = "google"\nlangs = {langs}\n')
+        assert load_targets(tmp_path)[0].search_order == order
+    for langs in ('{ en = "en" }', '{ ar = "ar", fa = "fa" }', '{ fr = "fr" }', "{}"):
         _targets(tmp_path, f'[[target]]\nid = "x"\nengine = "google"\nlangs = {langs}\n')
         with pytest.raises(ConfigError, match="langs"):
             load_targets(tmp_path)

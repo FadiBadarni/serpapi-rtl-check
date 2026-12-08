@@ -15,7 +15,8 @@ stored page. The tool never calls a hit a bug.
    differ by a ratio of 1.5 or more, a number on one side only, and a string that is empty or
    only marks where English has text.
 2. **Page checks.** The Arabic or Hebrew JSON is read against its own page text. A target with
-   only an Arabic or Hebrew language (`langs = { ar = "ar" }`) takes one search and gets these
+   only a right-to-left language (`ar`, `he`, `fa` or `ur`, e.g. `langs = { ar = "ar" }`)
+   takes one search and gets these
    checks alone:
    - `marks`: direction and invisible characters left inside string values (U+200E, U+200F,
      U+061C, U+202A-U+202E, U+2066-U+2069, U+200B-U+200D, U+FEFF, and a no-break space at an

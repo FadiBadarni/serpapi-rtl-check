@@ -10,7 +10,8 @@ from pathlib import Path
 SETTINGS_FILE = Path("config") / "settings.toml"
 TARGETS_FILE = Path("targets.toml")
 ENGLISH = "en"
-RTL_LANGS = ("ar", "he")
+# Right-to-left labels: Arabic, Hebrew, Persian, Urdu.
+RTL_LANGS = ("ar", "he", "fa", "ur")
 # Set by the tool or never sent: the key is added by the client, and async or another output
 # format would not return the parsed JSON this tool stores.
 _RESERVED = frozenset({"api_key", "engine", "async", "output"})
