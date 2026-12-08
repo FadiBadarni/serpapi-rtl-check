@@ -1,0 +1,11 @@
+# The budget guard for `rtlcheck fetch`.
+
+# Searches per calendar month (UTC), counted from runs/ledger.jsonl. The free plan gives about
+# 250; the cap keeps a margin under it.
+monthly_cap = 240
+
+# Seconds to wait for one HTTP reply.
+timeout_seconds = 60
+
+# A stored page larger than this is refused.
+max_page_bytes = 8000000

@@ -1,0 +1,79 @@
+# DRAFT: seed targets, to be rewritten before the first fetch. Nothing here has been searched.
+#
+# Each target is searched twice with the same engine and parameters; only the language
+# parameter (lang_param, default "hl") differs: `en` once, then `ar` or `he`. The English result
+# is the yardstick. Queries are written in the target language so both results show the same
+# content and differ only in the interface language.
+#
+# Hebrew: SerpApi's Google languages list has both "iw" and "he"; these drafts use "iw".
+# A full fetch of this file needs 20 searches.
+
+[[target]]
+id = "google-weather-riyadh"
+engine = "google"
+params = { q = "طقس الرياض", gl = "sa", google_domain = "google.com.sa" }
+langs = { en = "en", ar = "ar" }
+notes = "Weather answer box: temperature, humidity, wind, the hourly forecast."
+
+[[target]]
+id = "google-currency-usd-ils"
+engine = "google"
+params = { q = "100 דולר בשקלים", gl = "il", google_domain = "google.co.il" }
+langs = { en = "en", he = "iw" }
+notes = "Currency converter answer box."
+
+[[target]]
+id = "google-stock-aramco"
+engine = "google"
+params = { q = "سهم أرامكو", gl = "sa", google_domain = "google.com.sa" }
+langs = { en = "en", ar = "ar" }
+notes = "Stock answer box: price, change, market cap written with a magnitude word."
+
+[[target]]
+id = "google-population-egypt"
+engine = "google"
+params = { q = "عدد سكان مصر", gl = "eg", google_domain = "google.com.eg" }
+langs = { en = "en", ar = "ar" }
+notes = "Population answer box: a large count, often written with مليون."
+
+[[target]]
+id = "google-maps-cafes-riyadh"
+engine = "google_maps"
+params = { q = "مقهى", type = "search", ll = "@24.7136,46.6753,14z", gl = "sa", google_domain = "google.com.sa" }
+langs = { en = "en", ar = "ar" }
+notes = "Local results: rating, reviews, price level, hours."
+
+[[target]]
+id = "google-shopping-headphones-il"
+engine = "google_shopping"
+params = { q = "אוזניות אלחוטיות", gl = "il", google_domain = "google.co.il" }
+langs = { en = "en", he = "iw" }
+notes = "Shopping results: price strings in shekels, extracted_price, rating, reviews."
+
+[[target]]
+id = "youtube-koshari-eg"
+engine = "youtube"
+params = { search_query = "طريقة عمل الكشري", gl = "eg" }
+langs = { en = "en", ar = "ar" }
+notes = "Video results: views written with ألف or مليون, published dates."
+
+[[target]]
+id = "google-news-economy-il"
+engine = "google_news"
+params = { q = "כלכלה", gl = "il" }
+langs = { en = "en", he = "iw" }
+notes = "News results: relative dates against iso_date."
+
+[[target]]
+id = "google-jobs-riyadh"
+engine = "google_jobs"
+params = { q = "مهندس برمجيات الرياض", gl = "sa", google_domain = "google.com.sa" }
+langs = { en = "en", ar = "ar" }
+notes = "Job results: extensions against detected_extensions.posted_at."
+
+[[target]]
+id = "google-play-navigation-il"
+engine = "google_play"
+params = { q = "ניווט", gl = "il" }
+langs = { en = "en", he = "iw" }
+notes = "Play store results: rating and download counts."
