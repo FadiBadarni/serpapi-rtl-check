@@ -77,3 +77,407 @@ engine = "google_play"
 params = { q = "ניווט", gl = "il" }
 langs = { en = "en", he = "iw" }
 notes = "Play store results: rating and download counts."
+
+# ---------------------------------------------------------------------------------------------
+# Batch 2 (2026-12-08): confirm the first candidates across more pages, then widen.
+# Single-language targets cost one search; twins cost two.
+# ---------------------------------------------------------------------------------------------
+
+# Weather answer box: is the forecast high/low wrong on every right-to-left page?
+
+[[target]]
+id = "weather-cairo-ar"
+engine = "google"
+params = { q = "طقس القاهرة", gl = "eg", google_domain = "google.com.eg" }
+langs = { ar = "ar" }
+notes = "Weather box on google.com.eg in Arabic."
+
+[[target]]
+id = "weather-dubai-ar"
+engine = "google"
+params = { q = "طقس دبي", gl = "ae", google_domain = "google.ae" }
+langs = { ar = "ar" }
+notes = "Weather box on google.ae in Arabic."
+
+[[target]]
+id = "weather-telaviv-he"
+engine = "google"
+params = { q = "מזג אוויר תל אביב", gl = "il", google_domain = "google.co.il" }
+langs = { he = "iw" }
+notes = "Weather box in Hebrew."
+
+[[target]]
+id = "weather-jerusalem-he"
+engine = "google"
+params = { q = "מזג אוויר ירושלים", gl = "il", google_domain = "google.co.il" }
+langs = { he = "iw" }
+notes = "Weather box in Hebrew, second city."
+
+[[target]]
+id = "weather-london-ar-interface"
+engine = "google"
+params = { q = "weather london", gl = "us", google_domain = "google.com" }
+langs = { ar = "ar" }
+notes = "English query, Arabic interface: is it the interface language that matters?"
+
+[[target]]
+id = "weather-riyadh-ar-mobile"
+engine = "google"
+params = { q = "طقس الرياض", gl = "sa", google_domain = "google.com.sa", device = "mobile" }
+langs = { ar = "ar" }
+notes = "Same search as google-weather-riyadh on a phone."
+
+[[target]]
+id = "weather-haifa-he-mobile"
+engine = "google"
+params = { q = "מזג אוויר חיפה", gl = "il", google_domain = "google.co.il", device = "mobile" }
+langs = { he = "iw" }
+notes = "Hebrew weather box on a phone."
+
+# Google Shopping: marks in price strings, alternative_price.currency, filters.
+
+[[target]]
+id = "shopping-headphones-sa"
+engine = "google_shopping"
+params = { q = "سماعات لاسلكية", gl = "sa", google_domain = "google.com.sa" }
+langs = { en = "en", ar = "ar" }
+notes = "Arabic shopping page with riyal prices, against its English twin."
+
+[[target]]
+id = "shopping-phone-il-he"
+engine = "google_shopping"
+params = { q = "טלפון סלולרי", gl = "il", google_domain = "google.co.il" }
+langs = { he = "iw" }
+notes = "Second Hebrew shopping page."
+
+[[target]]
+id = "shopping-watch-il-he"
+engine = "google_shopping"
+params = { q = "שעון חכם", gl = "il", google_domain = "google.co.il" }
+langs = { he = "iw" }
+notes = "Third Hebrew shopping page."
+
+[[target]]
+id = "shopping-laptop-ae-ar"
+engine = "google_shopping"
+params = { q = "لابتوب", gl = "ae", google_domain = "google.ae" }
+langs = { ar = "ar" }
+notes = "Arabic shopping page with dirham prices."
+
+# Google Maps: the Arabic search failed once where the English twin worked.
+
+[[target]]
+id = "maps-restaurants-riyadh-ar"
+engine = "google_maps"
+params = { q = "مطعم", type = "search", ll = "@24.7136,46.6753,14z", gl = "sa", google_domain = "google.com.sa" }
+langs = { ar = "ar" }
+notes = "Same parameters as the failed search, another query."
+
+[[target]]
+id = "maps-cafes-riyadh-ar-plain"
+engine = "google_maps"
+params = { q = "مقهى", type = "search", ll = "@24.7136,46.6753,14z" }
+langs = { ar = "ar" }
+notes = "The failed query with only hl, no gl and no google_domain."
+
+[[target]]
+id = "maps-cafes-telaviv"
+engine = "google_maps"
+params = { q = "בית קפה", type = "search", ll = "@32.0853,34.7818,14z", gl = "il" }
+langs = { en = "en", he = "iw" }
+notes = "Hebrew maps search against its English twin: rating, reviews, hours."
+
+# Wider: engines and blocks not looked at yet.
+
+[[target]]
+id = "maps-reviews-riyadh-cafe"
+engine = "google_maps_reviews"
+params = { data_id = "0x3e2f03581602b92d:0x60ea07cc3fa5339d" }
+langs = { en = "en", ar = "ar" }
+notes = "Reviews of one Riyadh cafe: relative dates against iso_date, likes, rating."
+
+[[target]]
+id = "youtube-hummus-il"
+engine = "youtube"
+params = { search_query = "מתכון חומוס", gl = "il" }
+langs = { en = "en", he = "iw" }
+notes = "Hebrew video results: views and published dates."
+
+[[target]]
+id = "youtube-video-koshari"
+engine = "youtube_video"
+params = { v = "RX6k_VjkM1M", gl = "eg" }
+langs = { en = "en", ar = "ar" }
+notes = "One video page: extracted_views, extracted_likes, published_date."
+
+[[target]]
+id = "google-local-telaviv"
+engine = "google"
+params = { q = "מסעדות בתל אביב", gl = "il", google_domain = "google.co.il" }
+langs = { en = "en", he = "iw" }
+notes = "Local pack in Hebrew: rating, reviews, price, hours."
+
+[[target]]
+id = "google-local-jeddah"
+engine = "google"
+params = { q = "مطاعم في جدة", gl = "sa", google_domain = "google.com.sa" }
+langs = { en = "en", ar = "ar" }
+notes = "Local pack in Arabic."
+
+[[target]]
+id = "google-finance-aramco"
+engine = "google_finance"
+params = { q = "2222:TADAWUL" }
+langs = { en = "en", ar = "ar" }
+notes = "Finance page: extracted_price, movement, key stats."
+
+[[target]]
+id = "google-hotels-dubai"
+engine = "google_hotels"
+params = { q = "فنادق دبي", check_in_date = "2027-01-10", check_out_date = "2027-01-12", currency = "AED", gl = "ae" }
+langs = { en = "en", ar = "ar" }
+notes = "Hotel prices in dirhams, ratings and review counts."
+
+[[target]]
+id = "google-events-telaviv"
+engine = "google_events"
+params = { q = "אירועים בתל אביב", gl = "il" }
+langs = { en = "en", he = "iw" }
+notes = "Event dates in Hebrew."
+
+[[target]]
+id = "google-events-riyadh"
+engine = "google_events"
+params = { q = "فعاليات في الرياض", gl = "sa" }
+langs = { en = "en", ar = "ar" }
+notes = "Event dates in Arabic."
+
+[[target]]
+id = "amazon-headphones-sa"
+engine = "amazon"
+lang_param = "language"
+params = { k = "سماعات", amazon_domain = "amazon.sa" }
+langs = { en = "en_AE", ar = "ar_AE" }
+notes = "amazon.sa in Arabic against English: extracted_price, rating, reviews."
+
+[[target]]
+id = "amazon-coffee-eg"
+engine = "amazon"
+lang_param = "language"
+params = { k = "قهوة", amazon_domain = "amazon.eg" }
+langs = { en = "en_AE", ar = "ar_AE" }
+notes = "amazon.eg in Arabic against English: pound prices."
+
+[[target]]
+id = "google-videos-news-il"
+engine = "google_videos"
+params = { q = "חדשות", gl = "il", google_domain = "google.co.il" }
+langs = { en = "en", he = "iw" }
+notes = "Video results in Hebrew: dates and durations."
+
+[[target]]
+id = "google-scholar-ml-ar"
+engine = "google_scholar"
+params = { q = "التعلم الآلي" }
+langs = { en = "en", ar = "ar" }
+notes = "Scholar in Arabic: cited_by totals and versions."
+
+[[target]]
+id = "google-sports-alhilal"
+engine = "google"
+params = { q = "الهلال", gl = "sa", google_domain = "google.com.sa" }
+langs = { en = "en", ar = "ar" }
+notes = "Sports results box in Arabic: scores and dates."
+
+[[target]]
+id = "google-calculator-ar"
+engine = "google"
+params = { q = "12.5 * 3", gl = "eg", google_domain = "google.com.eg" }
+langs = { en = "en", ar = "ar" }
+notes = "Calculator box: the result on an Arabic page."
+
+[[target]]
+id = "google-play-product-waze-il"
+engine = "google_play_product"
+params = { store = "apps", product_id = "com.waze", gl = "il" }
+langs = { en = "en", he = "iw" }
+notes = "App page in Hebrew: rating, downloads, review dates."
+
+[[target]]
+id = "google-jobs-telaviv"
+engine = "google_jobs"
+params = { q = "מפתח תוכנה תל אביב", gl = "il", google_domain = "google.co.il" }
+langs = { en = "en", he = "iw" }
+notes = "Hebrew job results: posted_at, schedule and salary detection."
+
+[[target]]
+id = "google-news-economy-eg"
+engine = "google_news"
+params = { q = "اقتصاد", gl = "eg" }
+langs = { en = "en", ar = "ar" }
+notes = "Arabic news results."
+
+[[target]]
+id = "google-flights-tlv-dxb"
+engine = "google_flights"
+params = { departure_id = "TLV", arrival_id = "DXB", outbound_date = "2027-01-12", type = "2", currency = "ILS", gl = "il" }
+langs = { en = "en", he = "iw" }
+notes = "One-way flight prices in shekels, durations."
+[[target]]
+id = "weather-tehran-fa"
+engine = "google"
+params = { q = "هوای تهران", gl = "us", google_domain = "google.com" }
+langs = { fa = "fa" }
+notes = "Persian, another right-to-left interface."
+
+[[target]]
+id = "weather-karachi-ur"
+engine = "google"
+params = { q = "کراچی کا موسم", gl = "pk", google_domain = "google.com.pk" }
+langs = { ur = "ur" }
+notes = "Urdu, another right-to-left interface."
+
+
+# Batch 3 (2026-12-08): an English phone baseline for the weather box, and Maps retests.
+
+[[target]]
+id = "weather-riyadh-mobile-twin"
+engine = "google"
+params = { q = "طقس الرياض", gl = "sa", google_domain = "google.com.sa", device = "mobile" }
+langs = { en = "en", ar = "ar" }
+notes = "English phone baseline for the weather box; the Arabic half repeats weather-riyadh-ar-mobile."
+
+[[target]]
+id = "maps-restaurants-telaviv-he"
+engine = "google_maps"
+params = { q = "מסעדה", type = "search", ll = "@32.0853,34.7818,14z", gl = "il" }
+langs = { he = "iw" }
+notes = "Maps retest in Hebrew, another query."
+
+[[target]]
+id = "maps-cafes-telaviv-he-plain"
+engine = "google_maps"
+params = { q = "בית קפה", type = "search", ll = "@32.0853,34.7818,14z" }
+langs = { he = "iw" }
+notes = "The failed Hebrew query with only hl, no gl."
+
+[[target]]
+id = "maps-cafes-riyadh-ar-zoom15"
+engine = "google_maps"
+params = { q = "مقهى", type = "search", ll = "@24.7136,46.6753,15z", gl = "sa", google_domain = "google.com.sa" }
+langs = { ar = "ar" }
+notes = "The failed Arabic query again, one zoom step in so it is not served from cache."
+
+[[target]]
+id = "maps-coffee-telaviv-he-latin"
+engine = "google_maps"
+params = { q = "coffee", type = "search", ll = "@32.0853,34.7818,14z", gl = "il" }
+langs = { he = "iw" }
+notes = "Latin query with the Hebrew interface and gl=il."
+
+# Batch 4: confirmation searches for the findings of batches 1 to 3.
+
+[[target]]
+id = "stock-alrajhi-ar"
+engine = "google"
+params = { q = "سهم الراجحي", gl = "sa", google_domain = "google.com.sa" }
+langs = { en = "en", ar = "ar" }
+notes = "Second Arabic stock box: market cap written with a magnitude word."
+
+[[target]]
+id = "stock-sabic-ar"
+engine = "google"
+params = { q = "سهم سابك", gl = "sa", google_domain = "google.com.sa" }
+langs = { ar = "ar" }
+notes = "Third Arabic stock box."
+
+[[target]]
+id = "stock-apple-ar"
+engine = "google"
+params = { q = "سهم أبل", gl = "eg", google_domain = "google.com.eg" }
+langs = { ar = "ar" }
+notes = "Arabic stock box for a US share, Egyptian domain."
+
+[[target]]
+id = "stock-teva-he"
+engine = "google"
+params = { q = "מניית טבע", gl = "il", google_domain = "google.co.il" }
+langs = { en = "en", he = "iw" }
+notes = "Hebrew stock box: market cap written with a magnitude word."
+
+[[target]]
+id = "stock-nvidia-he"
+engine = "google"
+params = { q = "מניית אנבידיה", gl = "il", google_domain = "google.co.il" }
+langs = { he = "iw" }
+notes = "Second Hebrew stock box."
+
+[[target]]
+id = "finance-alrajhi-ar"
+engine = "google_finance"
+params = { q = "1120:TADAWUL" }
+langs = { ar = "ar" }
+notes = "Second Arabic finance page: period_type of the financials."
+
+[[target]]
+id = "finance-teva-he"
+engine = "google_finance"
+params = { q = "TEVA:TLV" }
+langs = { en = "en", he = "iw" }
+notes = "Hebrew finance page: period_type of the financials."
+
+[[target]]
+id = "finance-apple-ar"
+engine = "google_finance"
+params = { q = "AAPL:NASDAQ" }
+langs = { ar = "ar" }
+notes = "Arabic finance page for a US share."
+
+[[target]]
+id = "play-product-waze-sa"
+engine = "google_play_product"
+params = { store = "apps", product_id = "com.waze", gl = "sa" }
+langs = { ar = "ar" }
+notes = "App page in Arabic: are the section keys translated as in Hebrew."
+
+[[target]]
+id = "play-product-whatsapp-il"
+engine = "google_play_product"
+params = { store = "apps", product_id = "com.whatsapp", gl = "il" }
+langs = { he = "iw" }
+notes = "Second Hebrew app page."
+
+[[target]]
+id = "local-riyadh-ar"
+engine = "google"
+params = { q = "مطاعم في الرياض", gl = "sa", google_domain = "google.com.sa" }
+langs = { ar = "ar" }
+notes = "Arabic local pack: price next to a Latin address."
+
+[[target]]
+id = "local-dubai-mall-ar"
+engine = "google"
+params = { q = "مطاعم في دبي مول", gl = "ae", google_domain = "google.ae" }
+langs = { en = "en", ar = "ar" }
+notes = "Arabic local pack where addresses are likely Latin."
+
+[[target]]
+id = "local-cairo-ar"
+engine = "google"
+params = { q = "مطاعم في القاهرة", gl = "eg", google_domain = "google.com.eg" }
+langs = { ar = "ar" }
+notes = "Arabic local pack, Egyptian domain."
+
+[[target]]
+id = "local-haifa-he"
+engine = "google"
+params = { q = "מסעדות בחיפה", gl = "il", google_domain = "google.co.il" }
+langs = { he = "iw" }
+notes = "Hebrew local pack."
+
+[[target]]
+id = "videos-news-eg"
+engine = "google_videos"
+params = { q = "أخبار", gl = "eg", google_domain = "google.com.eg" }
+langs = { en = "en", ar = "ar" }
+notes = "Video results in Arabic: relative dates in the extensions."
