@@ -65,6 +65,8 @@ def test_check_finds_each_kind_once(root: Path, capsys: pytest.CaptureFixture[st
         ("dates", "parsed_in_en", "news[0].date"),
     }
     assert "\\u200F" in out  # the mark is shown, not hidden
+    marked = next(json.loads(line) for line in lines if '"marks"' in line)
+    assert marked["value_shown"] == '"\\u200Fالرياض"'
     assert "8 candidates" in out and "candidate to confirm" in out
 
 
@@ -105,6 +107,18 @@ def test_show_finds_a_number_written_in_arabic_indic_digits(
     )
     out = capsys.readouterr().out
     assert "nearest match for the number 40" in out and "٤٠٪" in out
+
+
+def test_show_finds_the_page_form_of_a_candidate_number(
+    root: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _stored(root)
+    assert main(["--root", str(root), "show", "synthetic-weather", "ar", "videos[0].views"]) == 0
+    out = capsys.readouterr().out
+    # The span puts the word on its own line; it shows among the lines around the match.
+    assert "nearest match for a form of 1 (the page writes '١٫٢')" in out and "ألف" in out
+    assert main(["--root", str(root), "show", "synthetic-weather", "ar", "answer_box.rating"]) == 0
+    assert "a factor of 45 (the page writes '٤٫٥')" in capsys.readouterr().out
 
 
 def test_show_reports_a_path_that_is_not_there(

@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
+
+from rtlcheck.chars import escape_marks
 
 
 @dataclass(frozen=True)
@@ -15,6 +18,12 @@ class Candidate:
     value: object  # the JSON value as stored
     evidence: str  # what the English twin or the page text holds
 
+    def shown_value(self) -> str:
+        """The value as JSON text with marks and no-break spaces written as backslash-u."""
+        return (
+            "" if self.value is None else escape_marks(json.dumps(self.value, ensure_ascii=False))
+        )
+
     def to_json(self) -> dict[str, object]:
         return {
             "target": self.target,
@@ -23,5 +32,6 @@ class Candidate:
             "kind": self.kind,
             "path": self.path,
             "value": self.value,
+            "value_shown": self.shown_value(),
             "evidence": self.evidence,
         }

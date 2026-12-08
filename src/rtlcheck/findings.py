@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from collections.abc import Sequence
 
 from rtlcheck.candidate import Candidate
@@ -45,8 +44,7 @@ def _cell(text: str, width: int) -> str:
 def table(candidates: Sequence[Candidate]) -> str:
     rows = [tuple(_cell(name, width) for name, width in _COLUMNS)]
     for c in candidates:
-        value = "" if c.value is None else json.dumps(c.value, ensure_ascii=False)
-        cells = (c.target, c.check, c.path, value, c.evidence)
+        cells = (c.target, c.check, c.path, c.shown_value(), c.evidence)
         rows.append(tuple(_cell(text, w) for text, (_, w) in zip(cells, _COLUMNS, strict=True)))
     return "\n".join("  ".join(row).rstrip() for row in rows)
 
@@ -56,8 +54,9 @@ def run_check(targets: Sequence[Target], store: Store) -> str:
     store.save_findings([c.to_json() for c in found])
     counts = ", ".join(f"{name} {sum(c.check == name for c in found)}" for name in CHECKS)
     lines = [*notes, table(found)] if found else [*notes]
+    written = store.findings.relative_to(store.root).as_posix()
     lines += [
-        f"{len(found)} candidates ({counts}), written to {store.findings.relative_to(store.root)}",
+        f"{len(found)} candidates ({counts}), written to {written}",
         "Each is a candidate to confirm by eye against the stored page: rtlcheck show ID LANG PATH",
     ]
     return "\n".join(lines)
