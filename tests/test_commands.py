@@ -57,6 +57,8 @@ def test_check_finds_each_kind_once(root: Path, capsys: pytest.CaptureFixture[st
     assert found == {
         ("twin", "missing", "answer_box.precipitation"),
         ("twin", "type", "answer_box.humidity"),
+        ("values", "type", "answer_box.humidity"),
+        ("values", "number", "answer_box.rating"),
         ("marks", "edge", "answer_box.location"),
         ("digits", "factor", "answer_box.rating"),
         ("digits", "not_found", "videos[0].views"),
@@ -67,7 +69,7 @@ def test_check_finds_each_kind_once(root: Path, capsys: pytest.CaptureFixture[st
     assert "\\u200F" in out  # the mark is shown, not hidden
     marked = next(json.loads(line) for line in lines if '"marks"' in line)
     assert marked["value_shown"] == '"\\u200Fالرياض"'
-    assert "8 candidates" in out and "candidate to confirm" in out
+    assert "10 candidates" in out and "candidate to confirm" in out
 
 
 def test_check_without_the_english_twin_runs_the_page_checks(

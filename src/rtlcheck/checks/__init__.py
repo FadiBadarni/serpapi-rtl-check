@@ -8,9 +8,10 @@ from rtlcheck.checks.digits import check_digits
 from rtlcheck.checks.marks import check_marks
 from rtlcheck.checks.numerals import check_numerals
 from rtlcheck.checks.twin import check_twin
+from rtlcheck.checks.values import check_values
 from rtlcheck.checks.words import check_words
 
-CHECKS = ("twin", "marks", "digits", "words", "numerals", "dates")
+CHECKS = ("twin", "values", "marks", "digits", "words", "numerals", "dates")
 
 
 def run_checks(
@@ -21,6 +22,7 @@ def run_checks(
     found: list[Candidate] = []
     if en is not None:
         found += check_twin(target, lang, en, rtl)
+        found += check_values(target, lang, en, rtl)
     found += check_marks(target, lang, rtl)
     if page_text is not None:
         found += check_digits(target, lang, rtl, page_text)
