@@ -10,14 +10,20 @@ stored page. The tool never calls a hit a bug.
    domain; only the language parameter differs (English, then Arabic or Hebrew). The English
    result is the yardstick for what the parser can extract from that page layout, so the tool
    lists blocks and keys the English JSON has and the other lacks, and values whose type changed
-   (a number in English, a string or null in the other).
-2. **Page checks.** The Arabic or Hebrew JSON is read against its own page text:
+   (a number in English, a string or null in the other). The `values` check pairs the same item
+   in both results (by product, place, job or video id, link, then title) and lists numbers that
+   differ by a ratio of 1.5 or more, a number on one side only, and a string that is empty or
+   only marks where English has text.
+2. **Page checks.** The Arabic or Hebrew JSON is read against its own page text. A target with
+   only an Arabic or Hebrew language (`langs = { ar = "ar" }`) takes one search and gets these
+   checks alone:
    - `marks`: direction and invisible characters left inside string values (U+200E, U+200F,
      U+061C, U+202A-U+202E, U+2066-U+2069, U+200B-U+200D, U+FEFF, and a no-break space at an
      edge).
    - `digits`: numbers in the JSON that are not on the page once Arabic-Indic and Persian digits
      and grouping marks are normalised; flagged when the page has the value times or divided by
-     10, 100 or 1000, or a form with more digits than the JSON kept.
+     10, 100 or 1000, a form with more digits than the JSON kept, or two page numbers side by
+     side run together into one value (`joined`).
    - `words`: counts written with a magnitude word (ألف, مليون, אלף, מיליון, K, M, B ...) where
      the JSON holds the unscaled number.
    - `numerals`: string values that are only a number in Arabic-Indic or Persian digits, where
