@@ -190,6 +190,21 @@ def test_a_cached_reply_is_marked_in_the_ledger(tmp_path: Path) -> None:
     assert (first["serpapi_status"], first["cached"]) == ("Cached", True)
 
 
+def test_a_single_language_target_takes_one_search(tmp_path: Path) -> None:
+    fake = FakeSerpApi()
+    found = [target("twin"), target("single", twin=False)]
+    said: list[str] = []
+    request = FetchRequest(max_searches=1)
+    code = run_fetch(
+        found, SETTINGS, _store(tmp_path), api(fake), request, said.append, lambda: NOW
+    )
+    assert code == 0
+    assert [r.url.params["hl"] for r in fake.requests if r.url.path == "/search.json"] == ["ar"]
+    assert (tmp_path / "data" / "single" / "ar" / "page.txt").is_file()
+    assert not (tmp_path / "data" / "single" / "en").exists()
+    assert any("twin: 2 searches do not fit --max 1" in line for line in said)
+
+
 def test_stored_response_drops_the_key_from_links(tmp_path: Path) -> None:
     _fetch(tmp_path, FakeSerpApi(), FetchRequest(max_searches=2))
     stored = json.loads(

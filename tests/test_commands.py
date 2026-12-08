@@ -129,6 +129,23 @@ def test_show_reports_a_path_that_is_not_there(
     assert "is not in" in capsys.readouterr().err
 
 
+def test_plan_and_check_take_a_single_language_target(
+    root: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    single = '[[target]]\nid = "synthetic-single"\nengine = "google"\nlangs = { ar = "ar" }\n'
+    (root / "targets.toml").write_text(TARGETS + single, encoding="utf-8")
+    store = Store(root, Redactor(FAKE_KEY))
+    store.save_response("synthetic-single", "ar", ar_response())
+    store.save_page("synthetic-single", "ar", AR_PAGE)
+    assert main(["--root", str(root), "plan"]) == 0
+    out = capsys.readouterr().out
+    assert "n/a" in out and "a full fetch needs 3 searches, 1 are stored, 2 to go" in out
+    assert main(["--root", str(root), "check", "--only", "synthetic-single"]) == 0
+    assert "twin checks skipped" not in capsys.readouterr().out
+    lines = (root / "findings" / "candidates.jsonl").read_text(encoding="utf-8").splitlines()
+    assert {json.loads(line)["check"] for line in lines} == {"marks", "digits", "words"}
+
+
 def test_fetch_needs_max_and_a_key(root: Path, capsys: pytest.CaptureFixture[str]) -> None:
     with pytest.raises(SystemExit):
         main(["--root", str(root), "fetch"])

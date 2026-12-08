@@ -32,8 +32,9 @@ class Settings:
 class Target:
     id: str
     engine: str
-    params: dict[str, str]  # shared by both searches
-    langs: dict[str, str]  # "en" and "ar" or "he" -> the language parameter's value
+    params: dict[str, str]  # shared by every search of the target
+    # "ar" or "he", and "en" for a twin -> the language parameter's value
+    langs: dict[str, str]
     lang_param: str
     notes: str
 
@@ -42,9 +43,14 @@ class Target:
         return next(lang for lang in self.langs if lang != ENGLISH)
 
     @property
-    def search_order(self) -> tuple[str, str]:
+    def is_twin(self) -> bool:
+        """An English twin is searched too; a single-language target gets the page checks only."""
+        return ENGLISH in self.langs
+
+    @property
+    def search_order(self) -> tuple[str, ...]:
         """Arabic or Hebrew first: if a run stops after it, it still feeds the page checks."""
-        return self.rtl_lang, ENGLISH
+        return (self.rtl_lang, ENGLISH) if self.is_twin else (self.rtl_lang,)
 
     def search_params(self, lang: str) -> dict[str, str]:
         return {**self.params, self.lang_param: self.langs[lang]}
@@ -107,8 +113,10 @@ def _target(raw: object, seen: set[str]) -> Target:
     params = _strings(raw.get("params", {}), f"{tid}.params")
     langs = _strings(raw.get("langs"), f"{tid}.langs")
     rtl = [lang for lang in langs if lang in RTL_LANGS]
-    if set(langs) != {ENGLISH, *rtl} or len(rtl) != 1:
-        raise ConfigError(f"{tid}: langs must hold en and one of {', '.join(RTL_LANGS)}")
+    if len(rtl) != 1 or set(langs) - {ENGLISH, *rtl}:
+        raise ConfigError(
+            f"{tid}: langs must hold one of {', '.join(RTL_LANGS)}, and en for a twin"
+        )
     clash = (_RESERVED | {lang_param}) & set(params)
     if clash:
         raise ConfigError(f"{tid}: params may not set {', '.join(sorted(clash))}")

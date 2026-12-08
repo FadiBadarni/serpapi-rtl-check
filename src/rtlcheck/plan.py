@@ -11,6 +11,8 @@ from rtlcheck.store import Store
 
 
 def _mark(store: Store, target: Target, lang: str) -> str:
+    if lang not in target.langs:
+        return "n/a"
     if not store.has_response(target.id, lang):
         return "-"
     return "json+page" if store.has_page(target.id, lang) else "json"

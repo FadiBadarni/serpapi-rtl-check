@@ -23,9 +23,9 @@ def collect(targets: Sequence[Target], store: Store) -> tuple[list[Candidate], l
         if rtl is None:
             notes.append(f"{target.id}: no {lang} response stored; not checked")
             continue
-        en = store.response(target.id, ENGLISH)
+        en = store.response(target.id, ENGLISH) if target.is_twin else None
         page = store.page_text(target.id, lang)
-        if en is None:
+        if target.is_twin and en is None:
             notes.append(f"{target.id}: no en response stored; twin checks skipped")
         if page is None:
             notes.append(f"{target.id}: no {lang} page stored; digits and words skipped")

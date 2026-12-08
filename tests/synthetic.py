@@ -18,8 +18,9 @@ NOW = datetime(2026, 12, 8, 12, 0, tzinfo=UTC)
 SETTINGS = Settings(monthly_cap=240, timeout_seconds=5.0, max_page_bytes=1_000_000)
 
 
-def target(tid: str = "synthetic-weather") -> Target:
-    return Target(tid, "google", {"q": "synthetic", "gl": "sa"}, {"en": "en", "ar": "ar"}, "hl", "")
+def target(tid: str = "synthetic-weather", twin: bool = True) -> Target:
+    langs = {"en": "en", "ar": "ar"} if twin else {"ar": "ar"}
+    return Target(tid, "google", {"q": "synthetic", "gl": "sa"}, langs, "hl", "")
 
 
 def _metadata(search_id: str, status: str = "Success") -> dict[str, object]:

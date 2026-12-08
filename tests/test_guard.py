@@ -23,8 +23,8 @@ def test_the_repo_settings_and_draft_targets_load() -> None:
     targets = load_targets(REPO)
     assert targets
     for t in targets:
-        assert t.search_order[1] == "en"
-        assert t.search_params("en")[t.lang_param] == "en"
+        assert t.search_order[0] == t.rtl_lang
+        assert t.search_order[1:] == (("en",) if t.is_twin else ())
 
 
 def test_a_target_needs_english_and_one_rtl_language(tmp_path: Path) -> None:
@@ -33,6 +33,21 @@ def test_a_target_needs_english_and_one_rtl_language(tmp_path: Path) -> None:
     )
     with pytest.raises(ConfigError, match="langs"):
         load_targets(tmp_path)
+
+
+def test_a_single_language_target_takes_one_search(tmp_path: Path) -> None:
+    _targets(
+        tmp_path,
+        '[[target]]\nid = "x"\nengine = "google"\nlang_param = "lr"\n'
+        'params = { q = "q", device = "mobile" }\nlangs = { he = "iw" }\n',
+    )
+    (single,) = load_targets(tmp_path)
+    assert (single.is_twin, single.search_order) == (False, ("he",))
+    assert single.search_params("he") == {"q": "q", "device": "mobile", "lr": "iw"}
+    for langs in ('{ en = "en" }', '{ ar = "ar", he = "iw" }', "{}"):
+        _targets(tmp_path, f'[[target]]\nid = "x"\nengine = "google"\nlangs = {langs}\n')
+        with pytest.raises(ConfigError, match="langs"):
+            load_targets(tmp_path)
 
 
 def test_a_target_may_not_set_the_key_or_the_language_in_params(tmp_path: Path) -> None:
