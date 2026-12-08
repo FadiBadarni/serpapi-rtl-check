@@ -66,8 +66,9 @@ Source: https://serpapi.com/search-archive-api
   ledger when the status is `Cached`, and leaves such lines out of the monthly count. To confirm
   on the first live fetch.
 - **Whether `raw_html_file` needs the key.** Not stated. The tool asks for the page without the
-  key first and adds it only after a 401 or 403, only on `https://serpapi.com`. The key is
-  stripped from everything written either way. To confirm on the first live fetch.
+  key first and adds it only after a 401 or 403, only on `https://serpapi.com`, and follows a
+  redirect if the page is served from elsewhere. The key is stripped from everything written
+  either way. To confirm on the first live fetch.
 
 ## Engines and parameters used in targets.toml
 
