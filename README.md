@@ -98,3 +98,14 @@ from the Arabic or Hebrew JSON that are also missing from the page (`filters`, `
 `related_searches`).
 
 `data/`, `runs/` and `findings/` are not in the repository.
+
+## Reports
+
+Reported on SerpApi's public roadmap on 2026-12-08:
+
+- [(Google Search API) `forecast` temperatures of the weather `answer_box` join both units on right-to-left interfaces: "2781°" for 27°](https://github.com/serpapi/public-roadmap/issues/4756)
+- [(Google Search API) Market cap in the `table` of the finance `answer_box` is 6.48 when Google writes 6.48 trillion in Arabic ("ترليون")](https://github.com/serpapi/public-roadmap/issues/4757)
+- [(Google Finance API) `period_type` of `financials` is "فترة" in Arabic and "תקופה" in Hebrew, never Quarterly or Annual](https://github.com/serpapi/public-roadmap/issues/4758)
+- [(Google Shopping API) `alternative_price.currency` is an invisible mark, or the amount, on Hebrew and Arabic pages](https://github.com/serpapi/public-roadmap/issues/4759)
+- [(Google Search API) `date` of an organic result stays inside `displayed_link` when Google writes it without a digit ("לפני שנה", "قبل سنة واحدة")](https://github.com/serpapi/public-roadmap/issues/4760)
+- [(Google Search API) Every temperature of the weather `answer_box` starts with an invisible U+202A on mobile, in Arabic and Hebrew](https://github.com/serpapi/public-roadmap/issues/4761)
