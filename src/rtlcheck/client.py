@@ -151,9 +151,11 @@ class SerpApi:
                 self._error(f"raw_html_file is not an https link on {HOST}: {url[:120]}")
             )
         try:
-            resp = self._http.get(parsed)
+            # The page may be served from another host; a redirect never carries the key on.
+            resp = self._http.get(parsed, follow_redirects=True)
             if resp.status_code in (401, 403):
-                resp = self._http.get(parsed, params={"api_key": self._key})
+                keyed = {"api_key": self._key}
+                resp = self._http.get(parsed, params=keyed, follow_redirects=True)
         except httpx.HTTPError as exc:
             raise ApiError(self._error(f"the page fetch failed: {type(exc).__name__}")) from None
         if resp.status_code != 200:

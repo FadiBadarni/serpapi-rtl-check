@@ -160,6 +160,17 @@ def test_a_page_that_needs_the_key_is_stored_without_it(tmp_path: Path) -> None:
     _no_key_anywhere(tmp_path, said)
 
 
+def test_a_redirected_page_is_followed(tmp_path: Path) -> None:
+    fake = FakeSerpApi(page_moved=True)
+    code, _ = _fetch(tmp_path, fake, FetchRequest(max_searches=2))
+    assert code == 0
+    assert {r.url.host for r in fake.requests if r.url.path.endswith(".html")} == {
+        "serpapi.com",
+        "files.example",
+    }
+    assert (tmp_path / "data" / "synthetic-0" / "ar" / "page.txt").is_file()
+
+
 def test_a_missing_page_is_fetched_later_without_a_search(tmp_path: Path) -> None:
     fake = FakeSerpApi()
     _fetch(tmp_path, fake, FetchRequest(max_searches=2))

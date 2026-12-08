@@ -73,13 +73,19 @@ AR_PAGE = f"""<html><head><title>synthetic</title></head><body>
 class FakeSerpApi:
     """Answers account, search and page requests like SerpApi, from the synthetic data above.
     `replies` overrides the next search replies in order; `page_needs_key` answers a page
-    request without the key with 401; `unreachable` fails every search like a dropped line."""
+    request without the key with 401; `page_moved` redirects page requests to another host;
+    `unreachable` fails every search like a dropped line."""
 
     def __init__(
-        self, searches_left: int = 100, page_needs_key: bool = False, unreachable: bool = False
+        self,
+        searches_left: int = 100,
+        page_needs_key: bool = False,
+        page_moved: bool = False,
+        unreachable: bool = False,
     ) -> None:
         self.searches_left = searches_left
         self.page_needs_key = page_needs_key
+        self.page_moved = page_moved
         self.unreachable = unreachable
         self.replies: list[httpx.Response] = []
         self.requests: list[httpx.Request] = []
@@ -103,6 +109,8 @@ class FakeSerpApi:
             data = en_response() if params.get("hl") == "en" else ar_response()
             return httpx.Response(200, json=data)
         if path.endswith(".html"):
+            if self.page_moved and request.url.host == "serpapi.com":
+                return httpx.Response(302, headers={"Location": f"https://files.example{path}"})
             if self.page_needs_key and params.get("api_key") != FAKE_KEY:
                 return httpx.Response(401, json={"error": "Invalid API key."})
             return httpx.Response(200, text=EN_PAGE if "-en" in path else AR_PAGE)
